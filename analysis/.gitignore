@@ -1,0 +1,33 @@
+# Data, results, runtimes and local documents
+.runtime/
+results/
+figures/
+history/
+*.rds
+*.RDS
+*.rda
+*.RData
+*.h5ad
+*.loom
+*.bam
+*.bai
+*.fastq*
+*.fq*
+*.mtx*
+*.docx
+*.xlsx
+*.ai
+*.pdf
+*.png
+*.jpg
+.env
+.env.*
+*credentials*
+*token*
+__pycache__/
+*.pyc
+.Rhistory
+*.log
+
+# This public snapshot is code-only
+inputs/

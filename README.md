@@ -17,3 +17,7 @@ Each atlas has a gene index, cell type palette, anonymous UMAP coordinates with 
 ## Goat gene-set membership
 
 The membership lookup uses the seven original top-50 input lists and distinguishes members matched in the goat skin reference. The lookup compares mouse and goat gene symbols case-insensitively. A symbol match alone does not establish orthology. Rebuild the compact lookup with `python tools/export_gene_sets.py PATH_TO_FIG1_SOURCE_DATA` using the original and matched member CSV files from Figure 1.
+
+## Manuscript analysis code
+
+The [analysis archive](analysis/README.md) contains the manuscript R/Python/shell scripts and instructions for supplying annotation, palette and gene-set inputs (snapshot: 26 November 2026). See its [workflow](analysis/docs/WORKFLOW.md), [input/path requirements](analysis/docs/INPUTS_AND_PATHS.md) and [final figure index](analysis/docs/FIGURE_INDEX.md). This code archive is separate from the static site in `docs/`; it does not change the browser or publish raw sequencing data.
