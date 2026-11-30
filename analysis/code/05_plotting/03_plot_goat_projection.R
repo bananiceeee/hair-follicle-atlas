@@ -1,6 +1,6 @@
 source("D:/Desktop/water/AROH_thesis_archive/code/00_shared/annotation_plot_contract.R")
 source("D:/Desktop/water/AROH_thesis_archive/code/00_shared/publication_plot_style.R")
-# Figure 2, goat skin. Read frozen scores and group summaries only.
+# Figure 2, goat skin. Reaggregate frozen cell scores using current annotations.
 # Run with Rscript 04_plot_projection.R [project_root] [--summary-only].
 args <- commandArgs(trailingOnly = TRUE)
 paths <- setdiff(args, c("--summary-only", "--overlap-only", "--seed-only"))
@@ -52,8 +52,6 @@ program_display_labels <- stats::setNames(
   programs$label
 )
 matching <- read.csv(file.path(result_dir, "results", "goat_skin_program_matching_summary.csv"))
-summary <- read.csv(file.path(result_dir, "results", "goat_skin_program_group_summary.csv"))
-summary$group <- paper_goat_labels(summary$group)
 selected <- do.call(rbind, lapply(c(50L, 100L), function(n) {
   ids <- paste0(programs$prefix, "_top", n)
   # The fixed sets have a suffix after topN. Metagene IDs end at topN.
@@ -73,6 +71,15 @@ selected <- do.call(rbind, lapply(c(50L, 100L), function(n) {
   rows
 }))
 
+projection_input_rds <- file.path(result_dir, "rds", "goat_skin_with_AddModuleScore.rds")
+projection_object <- readRDS(projection_input_rds)
+annotation <- read.csv(file.path(project_root, "AROH_thesis_archive/inputs/manual_annotations/goat_skin_paper_final.csv"),
+                       check.names = FALSE)
+source(file.path(project_root, "AROH_thesis_archive/code/00_shared/goat_projection_group_summary.R"))
+summary <- goat_projection_group_summary(attr(projection_object, "meta.data"), selected, annotation)
+write.csv(summary, file.path(table_dir, "goat_celltype_program_scores_current.csv"), row.names = FALSE)
+if (summary_only) rm(projection_object)
+
 save_pair <- function(plot, stem, width, height) {
   dir.create(dirname(stem), recursive = TRUE, showWarnings = FALSE)
   paper_ggsave(paste0(stem, ".pdf"), plot, width = width, height = height,
@@ -83,7 +90,7 @@ save_pair <- function(plot, stem, width, height) {
 
 # The fill and printed number both represent the original group mean score.
 group_order <- c(
-  "Basal IFE", "Suprabasal IFE", "KRT19+ ORS/CP", "KRT79+ ORS/CP",
+  "Basal IFE", "Suprabasal IFE", "ORS",
   "TAC/Matrix-like", "IRS", "CX", "DS", "Endothelial", "Mast cells", "T-cell-like"
 )
 main <- selected[selected$top_n == 50, ]
@@ -129,8 +136,8 @@ write.csv(z, file.path(table_dir, "main_top50_mean_score_data.csv"), row.names =
 write.csv(selected, file.path(table_dir, "selected_14_programs_top50_top100.csv"), row.names = FALSE)
 
 if (!summary_only) {
-  projection_input_rds <- file.path(result_dir, "rds", "goat_skin_with_AddModuleScore.rds")
-  seu <- paper_apply_annotation(readRDS(projection_input_rds), "goat")
+  seu <- paper_apply_annotation(projection_object, "goat")
+  rm(projection_object)
   attr(seu, "aroh_input_rds") <- normalizePath(projection_input_rds, winslash = "/", mustWork = TRUE)
   meta <- seu[[]]
   coords <- as.data.frame(Seurat::Embeddings(seu, reduction = "umap")[, 1:2, drop = FALSE])

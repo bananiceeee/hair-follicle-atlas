@@ -440,9 +440,9 @@ if (length(batch_levels) > 0) {
 
 goat_atlas_colors <- c(
   "IRS" = "#A6CEE3", "CX" = "#1F78B4", "Endothelial" = "#B2DF8A",
-  "T-cell-like" = "#33A02C", "KRT19+ ORS/CP" = "#FDBF6F", "Basal IFE" = "#FF7F00",
+  "T-cell-like" = "#33A02C", "ORS" = "#6A3D9A", "Basal IFE" = "#FF7F00",
   "Suprabasal IFE" = "#FB9A99", "DS" = "#E31A1C", "Mast cells" = "#CAB2D6",
-  "KRT79+ ORS/CP" = "#6A3D9A", "TAC/Matrix-like" = "#FFFF99"
+  "TAC/Matrix-like" = "#FFFF99"
 )
 umap_specs <- list(
   list(

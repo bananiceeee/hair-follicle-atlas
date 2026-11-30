@@ -3,7 +3,7 @@ source("D:/Desktop/water/AROH_thesis_archive/code/00_shared/publication_plot_sty
 library(ggplot2)
 archive <- "D:/Desktop/water/AROH_thesis_archive"
 # Supplemental Figure 2: matched members and top50/top100 score comparison.
-# These compare 11 cell-type means, not independent biological replicates.
+# The comparison uses the current pooled cell-type means.
 tmp <- file.path(archive,"figures/Fig2/supplement/03_mapping_stability")
 dir.create(tmp,recursive=TRUE,showWarnings=FALSE)
 selected <- read.csv(file.path(archive,"figures/Fig2/source_data/selected_14_programs_top50_top100.csv"))
@@ -22,8 +22,22 @@ p_match <- ggplot(selected,aes(gene_set,match_rate,fill=size)) +
   labs(x=NULL,y="Matched gene fraction",fill=NULL) +theme_classic(base_size=7) +
   theme(axis.text=element_text(size=6),legend.position="top",legend.text=element_text(size=6))
 paper_ggsave(file.path(tmp,"A_gene_matching.pdf"),p_match,width=175,height=75,units="mm",bg="white")
-means <- read.csv(file.path(archive,"figures/Fig2/source_data/top50_top100_celltype_means.csv"))
-comparison <- read.csv(file.path(archive,"figures/Fig2/source_data/top50_top100_comparison_summary.csv"))
+scores <- read.csv(file.path(archive,"figures/Fig2/source_data/goat_celltype_program_scores_current.csv"))
+comparison_path <- file.path(archive,"figures/Fig2/source_data/top50_top100_comparison_summary.csv")
+comparison <- read.csv(comparison_path)
+means <- merge(scores[scores$top_n == 50L, c("prefix", "group", "mean_score")],
+               scores[scores$top_n == 100L, c("prefix", "group", "mean_score")],
+               by = c("prefix", "group"), suffixes = c("_top50", "_top100"))
+stopifnot(nrow(means) == nrow(scores) / 2L, !anyDuplicated(means[c("prefix", "group")]))
+for (i in seq_len(nrow(comparison))) {
+  m <- means[means$prefix == comparison$prefix[i], ]
+  stopifnot(nrow(m) > 1L)
+  comparison$celltype_mean_spearman[i] <- cor(m$mean_score_top50, m$mean_score_top100, method = "spearman")
+  comparison$peak_celltype_top50[i] <- m$group[which.max(m$mean_score_top50)]
+  comparison$peak_celltype_top100[i] <- m$group[which.max(m$mean_score_top100)]
+}
+write.csv(means, file.path(archive,"figures/Fig2/source_data/top50_top100_celltype_means.csv"), row.names = FALSE)
+write.csv(comparison, comparison_path, row.names = FALSE)
 rho <- setNames(comparison$celltype_mean_spearman,comparison$prefix)
 facet_labels <- paste0(gsub("\n"," ",display),"\nrho = ",sprintf("%.2f",rho[prefixes]))
 means$gene_set <- factor(means$prefix,levels=prefixes,labels=facet_labels)

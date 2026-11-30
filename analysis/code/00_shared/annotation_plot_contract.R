@@ -2,8 +2,7 @@
 # This file never writes an RDS and never changes cluster membership/embeddings.
 paper_goat_labels <- function(x) {
   x <- as.character(x)
-  x[x == "KRT19+ ORS"] <- "KRT19+ ORS/CP"
-  x[x == "KRT79+ ORS"] <- "KRT79+ ORS/CP"
+  x[x %in% c("KRT19+ ORS", "KRT79+ ORS", "KRT19+ ORS/CP", "KRT79+ ORS/CP")] <- "ORS"
   x
 }
 
@@ -16,7 +15,7 @@ paper_marker_panels <- function(dataset) {
       "TAC/Matrix-like" = c("TOP2A", "CENPF", "BIRC5"),
       "IRS" = c("GATA3", "KRT25", "KRT71", "TCHH"),
       "Endothelial" = c("PECAM1", "PLVAP"),
-      "ORS" = c("IL11RA1", "BARX2", "SOX9", "KRT19", "KRT79", "KRT6A", "CST6", "WFDC18", "S100A8"),
+      "ORS" = c("BARX2", "SOX9", "KRT6A", "CST6"),
       "DS" = c("ACTA2", "TAGLN", "COL1A1"),
       "Mast cells" = c("FCER1A", "CPA3"),
       "T-cell-like" = c("CD3D", "IL7R", "RGS1")),
@@ -44,7 +43,7 @@ paper_marker_panels <- function(dataset) {
 paper_celltype_order <- function(dataset) {
   switch(dataset,
     goat = c("Suprabasal IFE", "Basal IFE", "CX", "TAC/Matrix-like", "IRS", "Endothelial",
-             "KRT19+ ORS/CP", "KRT79+ ORS/CP", "DS", "Mast cells", "T-cell-like"),
+             "ORS", "DS", "Mast cells", "T-cell-like"),
     mouse_primary = c("Suprabasal IFE", "Basal IFE", "Cycling basal", "Terminal IFE",
                       "IRS/CX", "ORS", "ORS/HFSC_like", "Mixed", "uHF", "CP", "FIB", "Immune"),
     mouse_secondary = c("ORS B1", "ORS B2", "ORS SB/HFSC", "uCP", "mCP", "S100a8+CP",
@@ -65,6 +64,7 @@ paper_apply_annotation <- function(object, dataset) {
       labels <- factor(labels, levels = levels_use)
     }
     object$cell_type <- labels
+    object$cell_subtype <- tab[["Cell subtype"]][index]
     return(object)
   }
   table_path <- "D:/Desktop/water/AROH_thesis_archive/inputs/manual_annotations/T2_whole_skin_paper_final.csv"
