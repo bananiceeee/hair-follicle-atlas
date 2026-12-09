@@ -4,7 +4,7 @@ The following is a map of the existing workflow, not a command to run all files 
 
 ## 1 Public goat reference
 
-Read `code/01_public_goat_skin/00_setup_GSE182474.R`, then the numbered import, QC/clustering and annotation scripts (01, 02, 03b, 04b). Supply `inputs/manual_annotations/goat_skin_paper_final.csv` from the analysis workspace and use it for the manuscript labels. Shared helper `code/00_shared/annotation_plot_contract.R` applies the pooled ORS reporting label. The trajectory script in `归档` is historical and not part of the paper.
+Read `code/01_public_goat_skin/00_setup_GSE182474.R`, then the numbered import, QC/clustering and annotation scripts (01, 02, 03b, 04b). The final 11-class presentation uses the [December 1 update](../final_submission_20261201/README.md) and the existing saved embeddings and scores.
 
 ## 2 Public gene sets
 
@@ -39,6 +39,6 @@ See `code/04_internal_mouse_T2/velocity/README.md` and its requirements files. L
 
 ## 6 Final plotting
 
-Use each plotting entry point in a fresh R session after its object/result dependencies exist. Consult [the figure index](FIGURE_INDEX.md). Start with `code/05_plotting/00_check_plot_inputs.R` after configuring paths. Key inputs include the annotated goat object, scored goat object, primary/secondary mouse objects, saved paired DESeq2/Augur/CellChat outputs and the velocity object. Shared annotation and plot contracts are loaded by the individual entry points. For the pooled goat ORS display, run goat plotting scripts 02, 03 and 12 in sequence. Script 03 summarizes frozen cell-level scores using the current annotation, and script 12 uses those summaries for the size comparison. For the pooled goat ORS display, run goat plotting scripts 02, 03 and 12 in sequence. Script 03 summarizes frozen cell-level scores using the current annotation, and script 12 uses those summaries for the size comparison.
+Use each plotting entry point in a fresh R session after its object/result dependencies exist. Consult [the figure index](FIGURE_INDEX.md). Key inputs include the annotated goat object, scored goat object, primary/secondary mouse objects, saved paired DESeq2/Augur/CellChat outputs and the velocity object. Use the [December 1 plotting entry point](../final_submission_20261201/README.md) to summarize the original cell-level scores and display the final goat annotation and cross-species comparisons.
 
 The final shared marker definitions live in `code/00_shared/annotation_plot_contract.R`; the secondary palette is in `inputs/manual_annotations/T2_HF_celltype_colors.csv`. Do not change cell identities or fitted UMAPs just to regenerate display panels. Optional audit/full-marker/old assembly helpers are documented in source but are not required to recreate the selected panels.

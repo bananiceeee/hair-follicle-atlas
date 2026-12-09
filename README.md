@@ -16,8 +16,8 @@ Each atlas has a gene index, cell type palette, anonymous UMAP coordinates with 
 
 ## Goat gene-set membership
 
-The membership lookup uses the seven original top-50 input lists and distinguishes members matched in the goat skin reference. The lookup compares mouse and goat gene symbols case-insensitively. A symbol match alone does not establish orthology. Rebuild the compact lookup with `python tools/export_gene_sets.py PATH_TO_FIG1_SOURCE_DATA` using the original and matched member CSV files from Figure 1.
+The membership lookup uses the seven frozen goat top-50 sets and Ensembl Compara release 115 one-to-one mouse orthologs. The goat-skin match flag describes availability of the goat gene in the goat expression reference. Rebuild the source membership file with `python tools/export_gene_sets.py PATH_TO_FIG1_SOURCE_DATA`, then run `python tools/export_ortholog_sets.py PATH_TO_GENE_SET_MEMBER_ORTHOLOGY.csv`.
 
 ## Manuscript analysis code
 
-The [analysis archive](analysis/README.md) contains the manuscript R/Python/shell scripts and instructions for supplying annotation, palette and gene-set inputs (snapshot: 30 November 2026). See its [workflow](analysis/docs/WORKFLOW.md), [input/path requirements](analysis/docs/INPUTS_AND_PATHS.md) and [final figure index](analysis/docs/FIGURE_INDEX.md). This code archive is separate from the static site in `docs/`; it does not change the browser or publish raw sequencing data.
+The [analysis archive](analysis/README.md) contains manuscript scripts and input instructions. The [December 1 analysis update](analysis/final_submission_20261201/README.md) records the final goat labels and the cross-species scripts. The browser expression bundles in `docs/` contain the two mouse atlases.

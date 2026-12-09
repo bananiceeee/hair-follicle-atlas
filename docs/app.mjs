@@ -107,7 +107,7 @@ async function drawMembership(symbol,id) {
   grid.replaceChildren();
   message.textContent = 'Checking ' + symbol + '…';
   try {
-    geneSets ??= load('./data/goat-top50.json').then(JSON.parse).catch((error) => {
+    geneSets ??= load('./data/goat-top50-mouse-orthologs.json').then(JSON.parse).catch((error) => {
       geneSets = undefined;
       throw error;
     });
@@ -115,10 +115,10 @@ async function drawMembership(symbol,id) {
     if (id !== revision) return;
     const key = symbol.toUpperCase();
     const count = sets.filter(({members}) => Object.hasOwn(members,key)).length;
-    message.textContent = symbol + ' · ' + count + ' of ' + sets.length + ' top-50 sets by symbol';
+    message.textContent = symbol + ' · ' + count + ' of ' + sets.length + ' top-50 sets by one-to-one orthology';
     for (const {label,members} of sets) {
       const member = Object.hasOwn(members,key);
-      const state = member ? (members[key] ? 'Member · matched in goat skin' : 'Member · no goat-skin match') : 'Outside top 50';
+      const state = member ? (members[key] ? 'Ortholog · matched in goat skin' : 'Ortholog · no goat-skin match') : 'No mapped top-50 member';
       const item = node('div','','membership-item');
       item.append(node('strong',label),node('span',state,member ? 'membership-hit' : ''));
       grid.append(item);

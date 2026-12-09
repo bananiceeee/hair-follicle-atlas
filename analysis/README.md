@@ -2,7 +2,7 @@
 
 Analysis and figure-generation scripts for density-associated gene sets from public goat skin transcriptomes and paired low-/high-density mouse hair follicle regeneration sites.
 
-**Source snapshot: 30 November 2026.** This is a code-only archive of the author's working analysis. It does not contain sequencing reads, expression matrices, Seurat/scVelo objects, manuscript drafts, experimental images, or the article's final Illustrator layouts. Public derived expression data are distributed through the companion browser.
+**Source snapshots: 30 November and 1 December 2026.** The [December 1 update](final_submission_20261201/README.md) adds the final annotation and cross-species workflow. Public derived mouse expression data are distributed through the companion browser.
 
 - **Gene browser:** https://bananiceeee.github.io/hair-follicle-atlas/
 - **Browser source and published payloads:** https://github.com/bananiceeee/hair-follicle-atlas
@@ -13,7 +13,7 @@ Analysis and figure-generation scripts for density-associated gene sets from pub
 
 Seven gene sets are compared in the goat skin atlas: high-CHD-up and low-CHD-up DEG sets, CHD-positive and CHD-negative WGCNA module sets, and three seed-related metagenes (ATP6V1B1, GJA1 and GPRC5D). The manuscript's main mapping uses **top50**; **top100** is the sensitivity comparison. Each final metagene is derived from **all 33 bulk samples**, including its seed. Group-specific diagnostics retained by some historical scripts are not additional main-analysis metagenes.
 
-The mouse data contain **27,051** whole-skin cells and **6,026** cells in the secondary hair-follicle atlas. Three recipient mice each contribute paired sites. Raw labels **X/M** map to **L/H** (low/high density); the same numeric suffix denotes the same recipient. Secondary ORS B1 and ORS B2 are distinct. Goat clusters c3, c4 and c8 use the broad **ORS** reporting label. The plot marker panel uses BARX2, SOX9, KRT6A and CST6.
+The mouse data contain **27,051** whole-skin cells and **6,026** cells in the secondary hair-follicle atlas. Three recipient mice each contribute paired sites. Raw labels **X/M** map to **L/H** (low/high density); the same numeric suffix denotes the same recipient. In the final 11-class goat atlas, ORS/CP 1 is c3 and ORS/CP 2 is c4 plus c8.
 
 Augur ranks how well cell expression distinguishes density conditions. Paired pseudobulk DESeq2 tests account for recipient. These provide complementary evidence; they do not establish causality or measure the accuracy of cross-species mapping. RNA velocity and CellChat are supplementary analyses. IF provides spatial localization; it is not an L/H fluorescence-intensity comparison.
 

@@ -4,6 +4,11 @@ import {gunzipSync} from 'node:zlib';
 import {decodeCells, decodeGene, findGene} from '../docs/data.mjs';
 
 const examples = ['Krt79', 'Il11ra1', 'Nr4a1'];
+const orthologSets = JSON.parse(readFileSync('docs/data/goat-top50-mouse-orthologs.json', 'utf8'));
+assert.deepEqual(orthologSets.map(({members}) => Object.keys(members).length), [35,45,48,45,45,48,49]);
+const atp = orthologSets.find(({label}) => label === 'ATP6V1B1 metagene').members;
+assert.equal(atp.IFFO2, true);
+assert.equal(atp.SPINK5, false);
 const toArrayBuffer = (b) => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
 const metadata = (dir) => {
   const read = (name) => readFileSync(dir + name, 'utf8').trim();
@@ -26,6 +31,9 @@ for (const [kind, expectedCells] of [['skin', 27051], ['follicle', 6026]]) {
   const dir = 'docs/data/' + kind + '/';
   const data = metadata(dir);
   assert.equal(data.cells, expectedCells);
+  const labels = data.types.map(([label]) => label);
+  assert.equal(labels.length, kind === 'skin' ? 12 : 10);
+  assert(labels.includes(kind === 'skin' ? 'ORS/HFSC-like' : 'Unknown'));
   assert(data.genes.length > 10000);
   assert.equal(new Set(data.genes).size, data.genes.length);
   assert.equal(findGene(data.genes, '__unknown_gene__'), -1);

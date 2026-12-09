@@ -41,7 +41,10 @@ stopifnot(all(meta$condition %in% c("X", "M")),
           nrow(embedding) < 65536L, all(is.finite(embedding)))
 totals <- rowsum(check$n_cells, check$cell_type)
 stopifnot(all(as.integer(table(factor(labels, levels = types))) == totals[types, 1]))
-write.table(data.frame(cell_type = types, color = unname(palette)),
+display_types <- types
+display_types[display_types == "unknow"] <- "Unknown"
+display_types[display_types == "ORS/HFSC_like"] <- "ORS/HFSC-like"
+write.table(data.frame(cell_type = display_types, color = unname(palette)),
   file.path(output, "cell-types.tsv"), sep = "\t", row.names = FALSE, quote = FALSE)
 
 coords <- file(file.path(output, "cells.bin"), "wb")
